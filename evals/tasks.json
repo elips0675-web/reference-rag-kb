@@ -1,0 +1,193 @@
+{
+  "threshold": 20,
+  "cases": [
+    {
+      "id": "F-01",
+      "type": "fact",
+      "question": "Сколько способов быть зелёным зря перечислено в гейтах?",
+      "expect_file": "Гейты-и-проверки.md",
+      "expect_section": "3.",
+      "contains": ["4", "четыре"]
+    },
+    {
+      "id": "F-02",
+      "type": "fact",
+      "question": "Что такое архитектурная fitness function?",
+      "expect_file": "Гейты-и-проверки.md",
+      "expect_section": "2.1",
+      "contains": ["архитектур"]
+    },
+    {
+      "id": "F-03",
+      "type": "fact",
+      "question": "Кто владелец гейта про деньги?",
+      "expect_file": "Гейты-и-проверки.md",
+      "expect_section": "2.",
+      "contains": ["продукт"]
+    },
+    {
+      "id": "F-04",
+      "type": "fact",
+      "question": "Что делать, если гейт прошёл, но не проверил ни одного файла?",
+      "expect_file": "Гейты-и-проверки.md",
+      "expect_section": "3.1",
+      "contains": ["падать", "ноль", "ни одного"]
+    },
+    {
+      "id": "F-05",
+      "type": "fact",
+      "question": "Какой комфортный контекст у Qwen2.5-Coder 14B на 12 ГБ?",
+      "expect_file": "Локальный-ИИ.md",
+      "expect_section": "3.1",
+      "contains": ["4–8k", "4-8k"]
+    },
+    {
+      "id": "F-06",
+      "type": "fact",
+      "question": "Сколько памяти занимает DeepSeek-Coder-V2-Lite в Q4?",
+      "expect_file": "Локальный-ИИ.md",
+      "expect_section": "3.1",
+      "contains": ["10,4"]
+    },
+    {
+      "id": "F-07",
+      "type": "fact",
+      "question": "Сколько вопросов брать в датасет для эвала RAG и какая доля без ответа?",
+      "expect_file": "RAG-инженерия.md",
+      "expect_section": "7",
+      "contains": ["50–100", "20–30"]
+    },
+    {
+      "id": "F-08",
+      "type": "fact",
+      "question": "Зачем нужен rerank после поиска?",
+      "expect_file": "RAG-инженерия.md",
+      "expect_section": "5",
+      "contains": ["точн", "переранж", "rerank"]
+    },
+    {
+      "id": "F-09",
+      "type": "fact",
+      "question": "Почему чанки режут по заголовкам, а не по символам?",
+      "expect_file": "RAG-инженерия.md",
+      "expect_section": "3",
+      "contains": ["заголов", "смысл", "структур"]
+    },
+    {
+      "id": "F-10",
+      "type": "fact",
+      "question": "Что проверяет гейт на пустом входе?",
+      "expect_file": "Гейты-и-проверки.md",
+      "expect_section": "3.1",
+      "contains": ["файл", "провер"]
+    },
+    {
+      "id": "F-11",
+      "type": "fact",
+      "question": "Какая доля документов базы должна иметь владельца раздела?",
+      "expect_file": "Knowledge-Ops.md",
+      "expect_section": "2",
+      "contains": ["владел", "раздел"]
+    },
+    {
+      "id": "F-12",
+      "type": "fact",
+      "question": "Что делать с устаревшим документом?",
+      "expect_file": "Knowledge-Ops.md",
+      "expect_section": "7",
+      "contains": ["архив", "обнов", "устар"]
+    },
+    {
+      "id": "F-13",
+      "type": "fact",
+      "question": "Что должен делать новый гейт при падении?",
+      "expect_file": "Гейты-и-проверки.md",
+      "expect_section": "4",
+      "contains": ["exit", "файл", "строк"]
+    },
+    {
+      "id": "F-14",
+      "type": "fact",
+      "question": "Когда гейт пора выводить из эксплуатации?",
+      "expect_file": "Гейты-и-проверки.md",
+      "expect_section": "5",
+      "contains": ["отчёт", "владел", "вывод"]
+    },
+    {
+      "id": "F-15",
+      "type": "fact",
+      "question": "Куда уходит память на 12 ГБ?",
+      "expect_file": "Локальный-ИИ.md",
+      "expect_section": "3.2",
+      "contains": ["веса", "kv", "буфер"]
+    },
+    {
+      "id": "F-16",
+      "type": "fact",
+      "question": "Что считается источником истины для темы?",
+      "expect_file": "Knowledge-Ops.md",
+      "expect_section": "5",
+      "contains": ["канон", "один"]
+    },
+    {
+      "id": "MH-01",
+      "type": "multi_hop",
+      "question": "Как отличить гейт от теста и почему эвалы RAG — тоже проверка?",
+      "expect_files": ["Гейты-и-проверки.md", "RAG-инженерия.md"],
+      "expect_sections": ["1.", "7"],
+      "contains": ["проверк", "эвал"]
+    },
+    {
+      "id": "MH-02",
+      "type": "multi_hop",
+      "question": "Что общего у устаревания документа и удаления старых чанков?",
+      "expect_files": ["Knowledge-Ops.md", "RAG-инженерия.md"],
+      "expect_sections": ["7", "8"],
+      "contains": ["архив", "чанк"]
+    },
+    {
+      "id": "MH-03",
+      "type": "multi_hop",
+      "question": "Как приватность и стоимость связаны в RAG?",
+      "expect_files": ["RAG-инженерия.md"],
+      "expect_sections": ["9", "10"],
+      "contains": ["приват", "стоим"]
+    },
+    {
+      "id": "MH-04",
+      "type": "multi_hop",
+      "question": "Куда уходит VRAM на 12 ГБ и как это влияет на локальный RAG?",
+      "expect_files": ["Локальный-ИИ.md"],
+      "expect_sections": ["3.2", "7.5"],
+      "contains": ["vram", "rag"]
+    },
+    {
+      "id": "MH-05",
+      "type": "multi_hop",
+      "question": "Чем источник истины отличается от зеркала и как проверяются дубли?",
+      "expect_files": ["Knowledge-Ops.md"],
+      "expect_sections": ["4", "5"],
+      "contains": ["дубл", "истин"]
+    },
+    {
+      "id": "N-01",
+      "type": "no_answer",
+      "question": "Какая ставка НДС в Казахстане в 2026 году?"
+    },
+    {
+      "id": "N-02",
+      "type": "no_answer",
+      "question": "Сколько стоит лицензия October CMS Pro?"
+    },
+    {
+      "id": "N-03",
+      "type": "no_answer",
+      "question": "Как настроить Kubernetes Ingress с cert-manager?"
+    },
+    {
+      "id": "N-04",
+      "type": "no_answer",
+      "question": "Кто выиграл чемпионат мира по футболу 2026?"
+    }
+  ]
+}

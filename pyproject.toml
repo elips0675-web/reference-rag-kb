@@ -1,0 +1,21 @@
+[project]
+name = "ragkb"
+version = "0.3.0"
+description = "Reference RAG: BM25 по разделам, цитаты и отказ без внешних зависимостей"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+ragkb = "ragkb.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
