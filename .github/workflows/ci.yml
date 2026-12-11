@@ -25,6 +25,8 @@ jobs:
         run: python -m ragkb check
       - name: Метрики не ниже порога
         run: python -m ragkb metrics --check
+      - name: RAGAS-пороги по зафиксированному отчёту
+        run: python evals/check_report.py
       - name: Тесты
         run: python -m unittest discover -s tests -v
 
