@@ -31,6 +31,39 @@ docker compose up --build      # образ пересобирает индек�
 curl -s localhost:8080/health
 ```
 
+Полный стек (FastAPI + PostgreSQL/pgvector + Redis + worker) — отдельно, в
+`stack/`; запуск и проверка — `stack/README.md`:
+
+```bash
+docker compose -f stack/docker-compose.yml up -d --build
+curl -s http://127.0.0.1:8090/health
+```
+
+Корневой `docker-compose.yml` — одиночный stdlib-сервис на BM25 (порт 8080),
+`stack/` — гибридный поиск с pgvector и очередью (порт 8090). Они не
+конфликтуют: разные имена проектов и разные порты.
+
+## Стек (гибридный поиск)
+
+`stack/` поднимает один `docker compose` из четырёх контейнеров:
+
+| Сервис | Порт | Роль |
+|---|---:|---|
+| `api` | 8090 | FastAPI: `/health`, `/ask`; BM25 по `corpus/` + dense из pgvector, слияние RRF k=60 |
+| `postgres` | 5433 | PostgreSQL 16 + pgvector, таблицы `chunks` (1024d, HNSW) и `queries` |
+| `redis` | 6380 | очередь `ragkb:jobs` и статус ингеста |
+| `worker` | — | считает эмбеддинги чанков (`bge-m3`) и пишет их в pgvector |
+
+Ollama — на хосте (`host.docker.internal:11434`): в 8,26 ГБ Docker вторая
+копия модели не нужна. Если Ollama или таблица эмбеддингов недоступны,
+поиск работает на BM25, а `/health` честно показывает `mode: bm25`.
+Генерации ответа нет — только поиск с цитатами `файл §раздел`.
+
+Проверено 12.12.2026: четыре контейнера Up/healthy, `/health` — `ok (74
+chunks)`, воркер заингестил 74/74, `/ask` на «Зачем нужен rerank после
+поиска?» — `mode=hybrid`, 231,68 мс. Подробности, порты и границы —
+`stack/README.md`.
+
 ## Что измерено
 
 Замер 11.12.2026, Python 3.14.6, Windows 11 (`python -m ragkb check`,
@@ -77,6 +110,7 @@ curl -s localhost:8080/health
 | `docs/demo.md` | что показать за пять минут |
 | `docs/runbook.md` | добавить документ, эвал, разобрать провал, откат |
 | `docs/postmortem-001.md` | ложный ответ и ложные отказы при настройке |
+| `stack/` | единый локальный стек: FastAPI + PostgreSQL/pgvector + Redis + worker, `docker-compose.yml`, `README.md` |
 | `Dockerfile`, `docker-compose.yml` | образ `python:3.12-slim`, healthcheck, журнал в томе |
 | `pyproject.toml`, `requirements-dev.txt` | метаданные и `ruff` только для разработки |
 | `CHANGELOG.md` | версии 0.1 → 0.3 и что в них вошло |

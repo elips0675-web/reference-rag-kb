@@ -1,0 +1,5 @@
+# Только для стека (stack/). Основной пакет ragkb остаётся без зависимостей.
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+psycopg[binary]==3.2.3
+redis==5.2.1
