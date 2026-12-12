@@ -1,0 +1,57 @@
+{
+  "measured_at": "2026-12-12T08:50:43Z",
+  "corpus": {
+    "files": 4,
+    "chunks": 74
+  },
+  "cases": 25,
+  "embed_model": "bge-m3:latest",
+  "reranker": "BAAI/bge-reranker-v2-m3-int8",
+  "pool": 30,
+  "rank_fusion": "rrf k=60",
+  "embedding_ms_p50": 26.45,
+  "embedding_ms_p95": 34.12,
+  "embedding_note": "эмбеддинг запроса через Ollama, вне задержки поиска",
+  "variants": [
+    {
+      "variant": "bm25",
+      "answerable": 21,
+      "recall_at_5_file": 1.0,
+      "recall_at_5_section": 1.0,
+      "multi_hop_both_files": "5/5",
+      "misses": [],
+      "latency_ms_p50": 0.08,
+      "latency_ms_p95": 0.34
+    },
+    {
+      "variant": "dense",
+      "answerable": 21,
+      "recall_at_5_file": 1.0,
+      "recall_at_5_section": 0.952,
+      "multi_hop_both_files": "5/5",
+      "misses": [],
+      "latency_ms_p50": 0.01,
+      "latency_ms_p95": 0.02
+    },
+    {
+      "variant": "hybrid_rrf",
+      "answerable": 21,
+      "recall_at_5_file": 1.0,
+      "recall_at_5_section": 0.952,
+      "multi_hop_both_files": "5/5",
+      "misses": [],
+      "latency_ms_p50": 0.12,
+      "latency_ms_p95": 0.45
+    },
+    {
+      "variant": "hybrid_rrf_rerank",
+      "answerable": 21,
+      "recall_at_5_file": 1.0,
+      "recall_at_5_section": 0.952,
+      "multi_hop_both_files": "4/5",
+      "misses": [],
+      "latency_ms_p50": 38276.56,
+      "latency_ms_p95": 42107.52
+    }
+  ]
+}
