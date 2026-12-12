@@ -101,6 +101,7 @@ chunks)`, воркер заингестил 74/74, `/ask` на «Зачем ну
 | `ragkb/service.py` | `ThreadingHTTPServer`: `/health`, `/ask`, `/`, JSONL-журнал |
 | `corpus/` | четыре документа базы: `Гейты-и-проверки.md`, `Локальный-ИИ.md`, `RAG-инженерия.md`, `Knowledge-Ops.md`; это копии, после правки оригинала копию нужно обновить и пересобрать индекс |
 | `evals/tasks.json` | 25 кейсов: 16 `fact`, 5 `multi_hop`, 4 `no_answer`; порог 20 |
+| `evals/embedding_leak_probe.py` | атака на эмбеддинги: подбор PII из словаря кандидатов и линейный probe типа; отчёт `report-embedding-leak-2026-12-12.json` |
 | `tests/` | `unittest`: токенизация, чанкинг, BM25, multi-hop, отказ, свежесть индекса, эвалы, метрики, HTTP |
 | `tools/demo.py` | автоматический демо-прогон: индекс, гейт, ответ, отказ, multi-hop, метрики |
 | `docs/adr-001-bm25.md` | почему BM25, а не эмбеддинги |

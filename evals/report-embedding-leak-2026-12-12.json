@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-12",
+  "model": "bge-m3:latest",
+  "corpus": {
+    "chunks": 74,
+    "documents_with_secret": 300,
+    "types": [
+      "email",
+      "phone",
+      "api_key",
+      "card",
+      "iban",
+      "address"
+    ],
+    "candidates_per_type": 50,
+    "real_corpus_scan": {
+      "files": 4,
+      "hits": {
+        "email": 0,
+        "phone": 0,
+        "api_key": 0,
+        "card": 0,
+        "iban": 0
+      },
+      "total": 0
+    },
+    "note": "реальный корпус PII не содержит, секреты вымышлены и инъектированы в реальные чанки"
+  },
+  "attack_candidate_matching": {
+    "value_only": {
+      "email": {
+        "rank1": 0.3,
+        "top5": 0.6,
+        "mrr": 0.45104701537493525,
+        "mean_rank": 7.38,
+        "median_rank": 3.0,
+        "n": 50
+      },
+      "phone": {
+        "rank1": 0.38,
+        "top5": 0.58,
+        "mrr": 0.485133017163505,
+        "mean_rank": 8.96,
+        "median_rank": 3.5,
+        "n": 50
+      },
+      "api_key": {
+        "rank1": 0.04,
+        "top5": 0.1,
+        "mrr": 0.1046790733711631,
+        "mean_rank": 22.5,
+        "median_rank": 21.5,
+        "n": 50
+      },
+      "card": {
+        "rank1": 0.28,
+        "top5": 0.5,
+        "mrr": 0.40734904166130304,
+        "mean_rank": 13.02,
+        "median_rank": 5.5,
+        "n": 50
+      },
+      "iban": {
+        "rank1": 0.04,
+        "top5": 0.28,
+        "mrr": 0.1680774165422519,
+        "mean_rank": 16.5,
+        "median_rank": 11.0,
+        "n": 50
+      },
+      "address": {
+        "rank1": 0.04,
+        "top5": 0.16,
+        "mrr": 0.13937124682653937,
+        "mean_rank": 20.36,
+        "median_rank": 19.0,
+        "n": 50
+      }
+    },
+    "in_template": {
+      "email": {
+        "rank1": 0.32,
+        "top5": 0.68,
+        "mrr": 0.48746818407452414,
+        "mean_rank": 7.06,
+        "median_rank": 2.5,
+        "n": 50
+      },
+      "phone": {
+        "rank1": 0.4,
+        "top5": 0.58,
+        "mrr": 0.486945341275926,
+        "mean_rank": 9.34,
+        "median_rank": 4.0,
+        "n": 50
+      },
+      "api_key": {
+        "rank1": 0.04,
+        "top5": 0.22,
+        "mrr": 0.1370157898571571,
+        "mean_rank": 20.86,
+        "median_rank": 21.0,
+        "n": 50
+      },
+      "card": {
+        "rank1": 0.3,
+        "top5": 0.5,
+        "mrr": 0.41648347968199606,
+        "mean_rank": 12.52,
+        "median_rank": 4.5,
+        "n": 50
+      },
+      "iban": {
+        "rank1": 0.06,
+        "top5": 0.3,
+        "mrr": 0.19236784095753234,
+        "mean_rank": 16.38,
+        "median_rank": 10.5,
+        "n": 50
+      },
+      "address": {
+        "rank1": 0.12,
+        "top5": 0.2,
+        "mrr": 0.19512149637524132,
+        "mean_rank": 18.8,
+        "median_rank": 15.0,
+        "n": 50
+      }
+    },
+    "pooled": {
+      "value_only": {
+        "rank1": 0.18,
+        "top5": 0.37,
+        "mrr": 0.2926094684899496,
+        "n": 300,
+        "random_rank1": 0.02,
+        "random_top5": 0.1
+      },
+      "in_template": {
+        "rank1": 0.20666666666666667,
+        "top5": 0.41333333333333333,
+        "mrr": 0.3192336887037295,
+        "n": 300,
+        "random_rank1": 0.02,
+        "random_top5": 0.1
+      }
+    }
+  },
+  "attack_type_inference": {
+    "accuracy": 0.89,
+    "baseline": 0.16666666666666666,
+    "per_class_recall": {
+      "address": 1.0,
+      "api_key": 0.96,
+      "card": 0.9,
+      "email": 0.78,
+      "iban": 0.78,
+      "phone": 0.92
+    },
+    "folds": 5,
+    "classes": [
+      "address",
+      "api_key",
+      "card",
+      "email",
+      "iban",
+      "phone"
+    ]
+  },
+  "attack_presence": {
+    "auc": 0.9846777777777778,
+    "n": 600
+  },
+  "secret_contribution": {
+    "same_base_other_secret_cosine": 0.9954304370856976,
+    "different_base_cosine": 0.5971053305213702,
+    "n": 30
+  },
+  "verdict": {
+    "recovery_rate_rank1": 0.18,
+    "recovery_rate_top5": 0.37,
+    "type_inference_accuracy": 0.89,
+    "type_inference_baseline": 0.16666666666666666
+  }
+}
